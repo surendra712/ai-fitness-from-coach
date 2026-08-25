@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Past Sessions - AI Fitness Form Coach</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Past Sessions</h1>
+    <a href="/" class="history-link">Back to Live Tracker</a>
+  </header>
+
+  <main>
+    <table id="historyTable" class="history-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Exercise</th>
+          <th>Reps</th>
+          <th>Depth Errors</th>
+          <th>Valgus Errors</th>
+          <th>Duration (s)</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody">
+        <!-- rows are added here by JavaScript -->
+      </tbody>
+    </table>
+  </main>
+
+  <script src="/static/js/api-client.js"></script>
+  <script src="/static/js/history-page.js"></script>
+</body>
+</html>

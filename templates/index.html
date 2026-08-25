@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Fitness Form Coach</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+
+  <!-- MediaPipe pose detection library (runs fully in the browser) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <header>
+    <h1>AI Fitness Form Coach</h1>
+    <p>Live squat rep counter and form checker — Exercise: Squats</p>
+    <a href="/history" class="history-link">View Past Sessions</a>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- LEFT: webcam video with skeleton drawn on top -->
+    <section class="video-section">
+      <div class="video-wrapper">
+        <video id="webcam" autoplay playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn">Start Session</button>
+        <button id="endBtn" disabled>End Session</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: live stats -->
+    <section class="stats-section">
+      <div class="rep-count-card">
+        <span class="label">Reps</span>
+        <span id="repCount" class="rep-number">0</span>
+      </div>
+
+      <div id="formStatus" class="form-status good">Good form</div>
+
+      <div class="error-tally">
+        <p>Insufficient depth: <span id="depthErrorCount">0</span></p>
+        <p>Knee valgus: <span id="valgusErrorCount">0</span></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Summary panel, hidden until "End Session" is pressed -->
+  <section id="summaryPanel" class="summary-panel hidden">
+    <h2>Session Summary</h2>
+    <p>Total reps: <span id="summaryReps"></span></p>
+    <p>Insufficient depth errors: <span id="summaryDepthErrors"></span></p>
+    <p>Knee valgus errors: <span id="summaryValgusErrors"></span></p>
+    <p>Duration: <span id="summaryDuration"></span> seconds</p>
+    <button id="newSessionBtn">Start New Session</button>
+  </section>
+
+  <!-- Our own small JS files, loaded in dependency order -->
+  <script src="/static/js/config.js"></script>
+  <script src="/static/js/angle-utils.js"></script>
+  <script src="/static/js/rep-counter.js"></script>
+  <script src="/static/js/form-rules.js"></script>
+  <script src="/static/js/session-tracker.js"></script>
+  <script src="/static/js/api-client.js"></script>
+  <script src="/static/js/ui-controller.js"></script>
+  <script src="/static/js/pose-camera.js"></script>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
